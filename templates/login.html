@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Entrar — Controle Financeiro</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="caixa">
+    <h1>Controle Financeiro</h1>
+    <p class="subtitulo">Entre para ver suas receitas e despesas.</p>
+
+    {% if erro %}
+      <p class="erro" role="alert">{{ erro }}</p>
+    {% endif %}
+
+    <form method="post" action="/login">
+      <label for="email">E-mail</label>
+      <input id="email" name="email" type="email" required autocomplete="email">
+
+      <label for="senha">Senha</label>
+      <input id="senha" name="senha" type="password" required autocomplete="current-password">
+
+      <button type="submit">Entrar</button>
+    </form>
+
+    <p class="rodape">Ainda não tem conta? <a href="/cadastro">Criar conta</a></p>
+    <p class="aviso">Não cadastre senhas reais aqui.</p>
+  </main>
+</body>
+</html>
