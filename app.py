@@ -82,6 +82,11 @@ def init_db():
     db.close()
 
 
+# Cria as tabelas ao carregar o app (necessário no servidor: lá o
+# bloco __main__ não executa, então sem isto o banco nasceria vazio).
+init_db()
+
+
 # ---------- Autenticação ----------
 
 def usuario_logado():
